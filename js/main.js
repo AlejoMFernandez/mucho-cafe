@@ -50,8 +50,19 @@ function sentarPerro() {
   const y = p.getPointAtLength(lo).y * H, pw = perro.offsetWidth, ph = pw * 667 / 487;
   perro.style.transform = `translate(${fx * W - pw * .45}px,${y - ph + pw * .03}px)`;
 }
+function sentarPerroPie() {
+  const pie = $('.pie'), svgL = $('.luz-pie'), p = $('.luz-pie path:last-of-type'), perro = $('.perro-pie');
+  if (!pie.offsetWidth) return;
+  const r = svgL.getBoundingClientRect(), W = r.width, H = r.height, fx = mq.matches ? .78 : .86, L = p.getTotalLength();
+  let lo = 0, hi = L; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (p.getPointAtLength(mid).x < fx) lo = mid; else hi = mid; }
+  const y = svgL.getBoundingClientRect().top - pie.getBoundingClientRect().top + p.getPointAtLength(lo).y * H, pw = perro.offsetWidth, ph = pw * 667 / 487;
+  perro.style.transform = `translate(${fx * W - pw * .45}px,${y - ph + pw * .03}px)`;
+}
+sentarPerroPie(); addEventListener('resize', sentarPerroPie);
 sentarPerro(); addEventListener('resize', sentarPerro); mq.addEventListener('change', sentarPerro);
 
+// halo de la luz: dos trazos anchos debajo del núcleo (más barato que un filtro drop-shadow)
+$$('svg.luz path').forEach(p => { ['h3', 'h2', 'h1'].forEach(c => { const h = p.cloneNode(); h.classList.add(c); h.removeAttribute('id'); p.before(h); }); });
 // ---------- intro ----------
 const intro = $('.intro');
 if (document.documentElement.classList.contains('con-intro')) {
@@ -63,8 +74,7 @@ if (document.documentElement.classList.contains('con-intro')) {
   destino.style.opacity = 0;
   mk.style.transition = 'transform .62s cubic-bezier(.6,0,.2,1)'; mk.style.transformOrigin = '0 0';
   mk.style.transform = `translate(${a.left - de.left - de.width / 2}px,${a.top - de.top - de.height / 2}px) scale(${a.width / de.width})`;
-  intro.classList.add('salir'); intro.style.transition = 'background .5s'; intro.style.background = 'transparent';
-  const ln = $('.intro .linea'); ln.style.transition = 'opacity .4s'; ln.style.opacity = 0;
+  intro.classList.add('salir');
   await espera(630);
   destino.style.opacity = ''; intro.remove(); document.documentElement.classList.remove('con-intro');
 } else intro.remove();
@@ -81,10 +91,9 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.rv').forEach(e => io.observe(e));
 // red de seguridad: lo que ya pasó por la pantalla queda visible aunque el observer no llegue a dispararse
 let rvT = 0; addEventListener('scroll', () => { if (rvT) return; rvT = requestAnimationFrame(() => { rvT = 0; $$('.rv:not(.visto)').forEach(e => { if (e.getBoundingClientRect().top < innerHeight * .92) { e.classList.add('visto'); io.unobserve(e); } }); }); }, { passive: true });
-const luzPie = $('.luz-pie path');
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !quieto) { luzPie.style.strokeDasharray = 1; luzPie.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1300, easing: 'cubic-bezier(.6,0,.2,1)' }); o.disconnect(); } }, { threshold: .3 }).observe($('.pie'));
-const luzVit = $('.vitrina .luz path');
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !quieto) { luzVit.style.strokeDasharray = 1; luzVit.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1300, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' }); o.disconnect(); } }, { threshold: .4 }).observe($('.vitrina'));
+const dibuja = (sel, o) => $$(sel).forEach(p => { p.style.strokeDasharray = 1; p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], o); });
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !quieto) { dibuja('.luz-pie path', { duration: 1300, easing: 'cubic-bezier(.6,0,.2,1)' }); o.disconnect(); } }, { threshold: .3 }).observe($('.pie'));
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !quieto) { dibuja('.vitrina .luz path', { duration: 1300, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' }); o.disconnect(); } }, { threshold: .4 }).observe($('.vitrina'));
 
 // ---------- barra y menú ----------
 const barra = $('.barra');
