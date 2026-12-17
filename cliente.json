@@ -1,0 +1,1014 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+ "id": "mucho-cafe",
+ "nombre": "MUCHO ® Coffee & Kindness",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "",
+ "instagram": "mucho.arg",
+ "prefijoPedido": "MU",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/logo-oscuro.svg",
+  "logoPanel": "img/logo-claro.svg",
+  "favicon": "img/favicon.png",
+  "logoClaro": "img/logo-claro.svg",
+  "isotipo": "img/isotipo.svg",
+  "colores": {
+   "fondo": "#E4E3DF",
+   "superficie": "#EFEDE8",
+   "texto": "#463F3A",
+   "primario": "#463F3A",
+   "acento": "#F4C77A",
+   "borde": "#CFCAC2"
+  },
+  "fuentes": {
+   "titulos": "'Sofia X', 'Arial Narrow', sans-serif",
+   "texto": "Mulish, system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "pildora",
+   "sombra": "suave",
+   "borde": "1.5px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": false,
+  "admin": true,
+  "cartaQR": true
+ },
+ "horarios": {
+  "lun": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "mar": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "mie": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "jue": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "vie": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "sab": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ],
+  "dom": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ]
+ },
+ "sucursales": [
+  {
+   "id": "conesa",
+   "nombre": "Belgrano",
+   "barrio": "Belgrano · Coghlan",
+   "direccion": "Conesa 2686",
+   "whatsapp": "",
+   "horarios": {
+    "lun": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "mar": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "mie": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "jue": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "vie": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "sab": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "dom": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ]
+   },
+   "mapa": "https://maps.google.com/?q=-34.5602248,-58.4667972"
+  },
+  {
+   "id": "gorriti",
+   "nombre": "Palermo",
+   "barrio": "Palermo",
+   "direccion": "Gorriti 3681",
+   "whatsapp": "",
+   "horarios": {
+    "lun": [],
+    "mar": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "mie": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "jue": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "vie": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "sab": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "dom": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ]
+   },
+   "mapa": "https://maps.google.com/?q=-34.5954223,-58.4163938"
+  }
+ ],
+ "giftcards": {
+  "nombre": "Gift card MUCHO",
+  "prefijo": "MCH",
+  "validezDias": 90,
+  "montos": [
+   20000,
+   40000,
+   60000
+  ]
+ },
+ "pedidos": {
+  "salidas": [
+   "mercadopago"
+  ],
+  "tipos": [
+   "retiro"
+  ],
+  "envio": 0,
+  "minimo": 0,
+  "encargo": {
+   "anticipacionHoras": 48,
+   "diasAdelante": 10,
+   "franjas": [
+    {
+     "id": "manana",
+     "nombre": "Mañana",
+     "desde": "08:00",
+     "hasta": "12:00"
+    },
+    {
+     "id": "mediodia",
+     "nombre": "Mediodía",
+     "desde": "12:00",
+     "hasta": "16:00"
+    },
+    {
+     "id": "tarde",
+     "nombre": "Tarde",
+     "desde": "16:00",
+     "hasta": "20:00"
+    }
+   ]
+  },
+  "retiroHoy": {
+   "cadaMin": 15,
+   "prepMin": 15,
+   "asap": true,
+   "diasAdelante": 6
+  }
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "carta": {
+  "categorias": [
+   {
+    "id": "cafe",
+    "nombre": "Cafetería",
+    "bajada": "Café de especialidad. Opcional leche de almendras o de avena."
+   },
+   {
+    "id": "verano",
+    "nombre": "Especiales de verano",
+    "bajada": "Para los días de calor."
+   },
+   {
+    "id": "bebidas",
+    "nombre": "Bebidas",
+    "bajada": "Matcha ceremonial importado de Japón, smoothies proteicos y aguas frutales."
+   },
+   {
+    "id": "desayunos",
+    "nombre": "Desayunos y meriendas",
+    "bajada": "Pan sin gluten opcional (no libre de contaminación cruzada): avisá con anticipación."
+   },
+   {
+    "id": "pasteleria",
+    "nombre": "Pastelería y laminados",
+    "bajada": "Las opciones del día están en el mostrador: preguntale al staff."
+   },
+   {
+    "id": "tostones",
+    "nombre": "Tostones y bowls",
+    "bajada": "En pan de masa madre y acompañados de verdes. Extras: bacon $4.900, huevo mollet $3.500, halloumi $5.300."
+   },
+   {
+    "id": "sandwiches",
+    "nombre": "Sandwiches y tostados"
+   },
+   {
+    "id": "tortas",
+    "nombre": "Tortas enteras por encargo",
+    "anticipacionHoras": 48,
+    "sena": 0.5,
+    "bajada": "Encargalas con 48 h. Se paga la mitad hoy y el resto al retirar."
+   }
+  ],
+  "productos": [
+   {
+    "id": "espresso",
+    "categoria": "cafe",
+    "nombre": "Espresso",
+    "precio": 4600
+   },
+   {
+    "id": "lungo",
+    "categoria": "cafe",
+    "nombre": "Lungo",
+    "precio": 4900
+   },
+   {
+    "id": "espresso-doble",
+    "categoria": "cafe",
+    "nombre": "Espresso doble",
+    "precio": 5400
+   },
+   {
+    "id": "americano",
+    "categoria": "cafe",
+    "nombre": "Americano",
+    "precio": 5500
+   },
+   {
+    "id": "cortado",
+    "categoria": "cafe",
+    "nombre": "Cortado",
+    "precio": 5800,
+    "foto": "img/t077.webp"
+   },
+   {
+    "id": "magic",
+    "categoria": "cafe",
+    "nombre": "Magic",
+    "precio": 5900
+   },
+   {
+    "id": "capuccino",
+    "categoria": "cafe",
+    "nombre": "Capuccino",
+    "precio": 6200
+   },
+   {
+    "id": "flat-white",
+    "categoria": "cafe",
+    "nombre": "Flat white",
+    "precio": 6900,
+    "foto": "img/t088.webp"
+   },
+   {
+    "id": "latte",
+    "categoria": "cafe",
+    "nombre": "Latte",
+    "precio": 6900,
+    "foto": "img/t068.webp"
+   },
+   {
+    "id": "latte-tazon",
+    "categoria": "cafe",
+    "nombre": "Latte tazón 370 ml",
+    "precio": 7300
+   },
+   {
+    "id": "latte-sabor",
+    "categoria": "cafe",
+    "nombre": "Latte vainilla, caramel o mocha",
+    "precio": 7300
+   },
+   {
+    "id": "cold-brew",
+    "categoria": "cafe",
+    "nombre": "Cold brew",
+    "precio": 6900
+   },
+   {
+    "id": "americano-iced",
+    "categoria": "cafe",
+    "nombre": "Americano iced",
+    "precio": 5700
+   },
+   {
+    "id": "iced-latte",
+    "categoria": "cafe",
+    "nombre": "Iced latte",
+    "precio": 7200,
+    "foto": "img/t087.webp"
+   },
+   {
+    "id": "iced-flat-white",
+    "categoria": "cafe",
+    "nombre": "Iced flat white",
+    "precio": 7200,
+    "foto": "img/t096.webp"
+   },
+   {
+    "id": "iced-latte-sabor",
+    "categoria": "cafe",
+    "nombre": "Iced latte vainilla o caramel",
+    "precio": 7600
+   },
+   {
+    "id": "v60-1",
+    "categoria": "cafe",
+    "nombre": "Filtrado V60 / Chemex · 1 taza",
+    "precio": 7900
+   },
+   {
+    "id": "v60-2",
+    "categoria": "cafe",
+    "nombre": "Filtrado V60 / Chemex · 2 tazas",
+    "precio": 15000
+   },
+   {
+    "id": "iced-strawberry-foam",
+    "categoria": "verano",
+    "nombre": "Iced strawberry foam latte",
+    "precio": 8200,
+    "descripcion": "470 ml.",
+    "foto": "img/t019.webp"
+   },
+   {
+    "id": "espresso-tonic",
+    "categoria": "verano",
+    "nombre": "Espresso tonic",
+    "precio": 7000
+   },
+   {
+    "id": "iced-baileys",
+    "categoria": "verano",
+    "nombre": "Iced Baileys latte",
+    "precio": 8000
+   },
+   {
+    "id": "iced-banana-split",
+    "categoria": "verano",
+    "nombre": "Iced banana split",
+    "precio": 8000,
+    "descripcion": "Un shot de café, reducción de banana caramelizada, leche de avena y foam de dulce de leche.",
+    "foto": "img/t015.webp"
+   },
+   {
+    "id": "matcha-latte",
+    "categoria": "bebidas",
+    "nombre": "Matcha latte",
+    "precio": 9900,
+    "foto": "img/t112.webp"
+   },
+   {
+    "id": "iced-matcha",
+    "categoria": "bebidas",
+    "nombre": "Iced matcha latte",
+    "precio": 10000,
+    "foto": "img/t115.webp"
+   },
+   {
+    "id": "iced-strawberry-matcha",
+    "categoria": "bebidas",
+    "nombre": "Iced strawberry matcha foam latte",
+    "precio": 11900,
+    "descripcion": "470 ml.",
+    "foto": "img/t082.webp"
+   },
+   {
+    "id": "te",
+    "categoria": "bebidas",
+    "nombre": "Té en hebras",
+    "precio": 6300
+   },
+   {
+    "id": "jugo-naranja",
+    "categoria": "bebidas",
+    "nombre": "Jugo exprimido de naranja natural",
+    "precio": 6700
+   },
+   {
+    "id": "licuado-frutos-rojos",
+    "categoria": "bebidas",
+    "nombre": "Licuado de naranja y frutos rojos",
+    "precio": 8000
+   },
+   {
+    "id": "licuado-mango",
+    "categoria": "bebidas",
+    "nombre": "Licuado de mango, banana y naranja",
+    "precio": 8100
+   },
+   {
+    "id": "limonada-menta",
+    "categoria": "bebidas",
+    "nombre": "Limonada de menta y jengibre",
+    "precio": 5700,
+    "descripcion": "Contiene azúcar."
+   },
+   {
+    "id": "limonada-blueberry",
+    "categoria": "bebidas",
+    "nombre": "Limonada blueberry",
+    "precio": 6800,
+    "descripcion": "Contiene azúcar.",
+    "foto": "img/t058.webp"
+   },
+   {
+    "id": "soda-frutillas",
+    "categoria": "bebidas",
+    "nombre": "Soda de frutillas",
+    "precio": 6400,
+    "descripcion": "Contiene azúcar."
+   },
+   {
+    "id": "gaseosa",
+    "categoria": "bebidas",
+    "nombre": "Gaseosa",
+    "precio": 5400
+   },
+   {
+    "id": "agua",
+    "categoria": "bebidas",
+    "nombre": "Agua mineral Morgade con y sin gas",
+    "precio": 4800
+   },
+   {
+    "id": "blueberry-glow",
+    "categoria": "bebidas",
+    "nombre": "Blueberry glow",
+    "precio": 9900,
+    "descripcion": "Smoothie proteico 470 ml: 25 g de proteína, 10 g de colágeno, arándanos y yogurt griego."
+   },
+   {
+    "id": "dark-soul",
+    "categoria": "bebidas",
+    "nombre": "Dark soul",
+    "precio": 9900,
+    "descripcion": "Smoothie proteico 470 ml: 25 g de proteína, cacao, banana, mantequilla de maní y leche."
+   },
+   {
+    "id": "glaze-frutilla",
+    "categoria": "bebidas",
+    "nombre": "Glaze frutilla",
+    "precio": 9900,
+    "descripcion": "Smoothie proteico 470 ml: 25 g de proteína, 10 g de colágeno, 5 g de creatina, frutilla, banana y yogurt griego."
+   },
+   {
+    "id": "gin-tonic",
+    "categoria": "bebidas",
+    "nombre": "Gin tonic",
+    "precio": 9000,
+    "descripcion": "Gin Aconcagua."
+   },
+   {
+    "id": "copa-vino",
+    "categoria": "bebidas",
+    "nombre": "Copa de vino",
+    "precio": 9500,
+    "descripcion": "Consultá la etiqueta del día."
+   },
+   {
+    "id": "acai",
+    "categoria": "desayunos",
+    "nombre": "Bowl de açaí",
+    "precio": 19000,
+    "descripcion": "Açaí helado con banana, frutas de estación, escamas de coco, granola casera y leche condensada.",
+    "foto": "img/t093.webp",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "mucho-power",
+    "categoria": "desayunos",
+    "nombre": "Mucho power",
+    "precio": 25000,
+    "descripcion": "Combustible de alta calidad para tu día: huevos revueltos, trucha ahumada, palta, queso halloumi, waffles de avena y castañas.",
+    "foto": "img/t052.webp"
+   },
+   {
+    "id": "yogurt-bufala",
+    "categoria": "desayunos",
+    "nombre": "Yogurt de búfala",
+    "precio": 16400,
+    "descripcion": "Moras y grosellas, granola casera, manzanas especiadas en papillote y escamas de coco.",
+    "foto": "img/t098.webp"
+   },
+   {
+    "id": "flat-croissant",
+    "categoria": "desayunos",
+    "nombre": "Flat croissant",
+    "precio": 17800,
+    "descripcion": "Con guacamole, huevo poché, rúcula y queso parmesano.",
+    "foto": "img/t075.webp"
+   },
+   {
+    "id": "huevos-revueltos",
+    "categoria": "desayunos",
+    "nombre": "Huevos revueltos",
+    "precio": 12500,
+    "descripcion": "Se sirven con pan. Sumale palta, tomate, trucha ahumada o jamón natural."
+   },
+   {
+    "id": "bagel-tostado",
+    "categoria": "desayunos",
+    "nombre": "Bagel tostado",
+    "precio": 22200,
+    "descripcion": "Con semillas y huevos revueltos, panceta crocante, tomates cherry, mix de verdes y manteca de sumac.",
+    "foto": "img/t074.webp"
+   },
+   {
+    "id": "tostadas",
+    "categoria": "desayunos",
+    "nombre": "Porción de tostadas",
+    "precio": 9900,
+    "descripcion": "Pan de masa madre con dips de queso crema y mermelada de tres berries.",
+    "foto": "img/t086.webp"
+   },
+   {
+    "id": "french-toast",
+    "categoria": "desayunos",
+    "nombre": "French toast",
+    "precio": 20800,
+    "descripcion": "En pan brioche, mascarpone cítrico, moras y grosellas, banana brulé, salsa inglesa, granita de frambuesas y polvo de pistachos.",
+    "foto": "img/t028.webp",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "banana-bread",
+    "categoria": "desayunos",
+    "nombre": "Banana bread",
+    "precio": 13000,
+    "descripcion": "Tibio con mantequilla de maní, banana brulé y frutos rojos.",
+    "foto": "img/t118.webp",
+    "etiquetas": [
+     "veggie"
+    ]
+   },
+   {
+    "id": "medialuna",
+    "categoria": "pasteleria",
+    "nombre": "Medialuna de manteca",
+    "precio": 4200,
+    "foto": "img/t060.webp"
+   },
+   {
+    "id": "medialuna-jyq",
+    "categoria": "pasteleria",
+    "nombre": "Medialuna rellena de jamón y queso",
+    "precio": 9200
+   },
+   {
+    "id": "croissant-dip",
+    "categoria": "pasteleria",
+    "nombre": "Croissant con dip de mermelada o queso crema",
+    "precio": 5800
+   },
+   {
+    "id": "croissant-prensada",
+    "categoria": "pasteleria",
+    "nombre": "Croissant prensada con jamón, queso y ciboulette",
+    "precio": 10200
+   },
+   {
+    "id": "roll-canela",
+    "categoria": "pasteleria",
+    "nombre": "Roll de canela",
+    "precio": 7900,
+    "foto": "img/t044.webp"
+   },
+   {
+    "id": "budin-banana",
+    "categoria": "pasteleria",
+    "nombre": "Budín de banana y coco",
+    "precio": 7600,
+    "etiquetas": [
+     "veggie"
+    ]
+   },
+   {
+    "id": "budin-carrot",
+    "categoria": "pasteleria",
+    "nombre": "Budín de carrot",
+    "precio": 7600
+   },
+   {
+    "id": "brownie",
+    "categoria": "pasteleria",
+    "nombre": "Brownie",
+    "precio": 7800
+   },
+   {
+    "id": "chipa",
+    "categoria": "pasteleria",
+    "nombre": "Chipá",
+    "precio": 5700
+   },
+   {
+    "id": "scon",
+    "categoria": "pasteleria",
+    "nombre": "Scon de queso",
+    "precio": 7800
+   },
+   {
+    "id": "cookie-chocolate",
+    "categoria": "pasteleria",
+    "nombre": "Cookie de chocolate y sal",
+    "precio": 7400,
+    "foto": "img/t049.webp"
+   },
+   {
+    "id": "cookie-lg",
+    "categoria": "pasteleria",
+    "nombre": "Cookie sin gluten",
+    "precio": 7600,
+    "etiquetas": [
+     "sintacc"
+    ]
+   },
+   {
+    "id": "alfajor-lg",
+    "categoria": "pasteleria",
+    "nombre": "Alfajor sin gluten",
+    "precio": 8000,
+    "etiquetas": [
+     "sintacc"
+    ]
+   },
+   {
+    "id": "cookie-red-velvet",
+    "categoria": "pasteleria",
+    "nombre": "Cookie red velvet rellena",
+    "precio": 8000
+   },
+   {
+    "id": "alfajor-almendras",
+    "categoria": "pasteleria",
+    "nombre": "Alfajor de almendras y dulce de leche",
+    "precio": 8600
+   },
+   {
+    "id": "alfajor-pistacho",
+    "categoria": "pasteleria",
+    "nombre": "Alfajor de pistachos, lima y choco blanco",
+    "precio": 9700
+   },
+   {
+    "id": "cookie-vegana",
+    "categoria": "pasteleria",
+    "nombre": "Cookie de chocolate y pistachos",
+    "precio": 8800,
+    "etiquetas": [
+     "veggie"
+    ]
+   },
+   {
+    "id": "cookie-mucho",
+    "categoria": "pasteleria",
+    "nombre": "Cookie MUCHO con nutella, kinder y chocolate",
+    "precio": 8800,
+    "foto": "img/t105.webp"
+   },
+   {
+    "id": "porcion-carrot",
+    "categoria": "pasteleria",
+    "nombre": "Carrot cake · porción",
+    "precio": 16400
+   },
+   {
+    "id": "porcion-humeda",
+    "categoria": "pasteleria",
+    "nombre": "Húmeda de chocolate · porción",
+    "precio": 16400
+   },
+   {
+    "id": "porcion-cheesecake-frambuesas",
+    "categoria": "pasteleria",
+    "nombre": "Cheesecake de frambuesas y ganache de pistachos · porción",
+    "precio": 17500,
+    "foto": "img/t041.webp"
+   },
+   {
+    "id": "porcion-key-lime",
+    "categoria": "pasteleria",
+    "nombre": "Key lime pie · porción",
+    "precio": 17500,
+    "foto": "img/t062.webp"
+   },
+   {
+    "id": "porcion-cheesecake-frutos",
+    "categoria": "pasteleria",
+    "nombre": "Cheesecake de frutos rojos · porción",
+    "precio": 16400,
+    "foto": "img/t116.webp"
+   },
+   {
+    "id": "toston-palta",
+    "categoria": "tostones",
+    "nombre": "Tostón de palta",
+    "precio": 18400,
+    "descripcion": "Tomates confitados, palta fresca y huevo mollet sobre cream cheese de lima y de palta.",
+    "foto": "img/t084.webp"
+   },
+   {
+    "id": "toston-trucha",
+    "categoria": "tostones",
+    "nombre": "Tostón de trucha ahumada",
+    "precio": 25700,
+    "descripcion": "Palta, tomate fresco, rúcula y huevo mollet sobre cream cheese cítrico de palta.",
+    "foto": "img/t123.webp"
+   },
+   {
+    "id": "toston-mucho",
+    "categoria": "tostones",
+    "nombre": "Tostón MUCHO",
+    "precio": 19400,
+    "descripcion": "Hummus de zanahoria asada, hummus de remolacha, palta fresca y tomates confitados.",
+    "etiquetas": [
+     "veggie",
+     "nuevo"
+    ]
+   },
+   {
+    "id": "bowl-veggie",
+    "categoria": "tostones",
+    "nombre": "Bowl veggie",
+    "precio": 23900,
+    "descripcion": "Palta, halloumi, tabule, huevo mollet, dúo de hummus, hojas verdes y granola salada. Contiene frutos secos.",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "caesar",
+    "categoria": "tostones",
+    "nombre": "Ensalada caesar",
+    "precio": 21600,
+    "descripcion": "Pollo horneado, aderezo casero, croutons de pan brioche, parmesano, hojas verdes y panceta crispy."
+   },
+   {
+    "id": "bowl-trucha",
+    "categoria": "tostones",
+    "nombre": "Bowl de trucha a la plancha",
+    "precio": 27000,
+    "descripcion": "Con tabule, palta, hummus de zanahoria, hojas verdes y granola salada. Contiene frutos secos.",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "chicken-melt",
+    "categoria": "sandwiches",
+    "nombre": "Chicken melt",
+    "precio": 24500,
+    "descripcion": "Pan brioche, pechuga horneada, fontina, panceta, lechuga, tomate y salsa mil islas spicy.",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "brisket",
+    "categoria": "sandwiches",
+    "nombre": "Sandwich de brisket",
+    "precio": 25000,
+    "descripcion": "Tapa de asado ahumada, fontina, salsa sriracha, panceta, huevo a la plancha y cebolla morada encurtida, en pan blanco.",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "sandwich-huevos",
+    "categoria": "sandwiches",
+    "nombre": "Sandwich de huevos revueltos y guacamole",
+    "precio": 23200,
+    "descripcion": "En pan brioche con queso tybo gratinado."
+   },
+   {
+    "id": "prensadito",
+    "categoria": "sandwiches",
+    "nombre": "Prensadito de jamón natural y queso tybo",
+    "precio": 18900,
+    "descripcion": "En pan bagel con amapolas y manteca de hierbas.",
+    "foto": "img/t097.webp"
+   },
+   {
+    "id": "sandwich-chipa",
+    "categoria": "sandwiches",
+    "nombre": "Sandwich de chipá",
+    "precio": 23800,
+    "descripcion": "Con jamón natural, queso tybo, tomates confitados y pesto."
+   },
+   {
+    "id": "bagel-trucha",
+    "categoria": "sandwiches",
+    "nombre": "Bagel de trucha ahumada",
+    "precio": 25000,
+    "descripcion": "Trucha ahumada, palta, rúcula, cream cheese cítrico de palta, huevo a la plancha y cebolla encurtida.",
+    "foto": "img/t002.webp",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "medialuna-palta",
+    "categoria": "sandwiches",
+    "nombre": "Medialuna rellena con palta, panceta crocante y huevo",
+    "precio": 13500,
+    "foto": "img/t029.webp",
+    "etiquetas": [
+     "nuevo"
+    ]
+   },
+   {
+    "id": "torta-cheesecake-frambuesas",
+    "categoria": "tortas",
+    "nombre": "Cheesecake de frambuesas y pistachos",
+    "precio": null,
+    "descripcion": "Frambuesas o moras y ganache de pistachos.",
+    "foto": "img/t041.webp",
+    "variantes": [
+     {
+      "id": "20",
+      "nombre": "20 cm · 8 porciones",
+      "precio": 96000
+     },
+     {
+      "id": "24",
+      "nombre": "24 cm · 12 porciones",
+      "precio": 138000
+     }
+    ]
+   },
+   {
+    "id": "torta-key-lime",
+    "categoria": "tortas",
+    "nombre": "Key lime pie",
+    "precio": null,
+    "descripcion": "Lima, merengue y flores.",
+    "foto": "img/t062.webp",
+    "variantes": [
+     {
+      "id": "20",
+      "nombre": "20 cm · 8 porciones",
+      "precio": 96000
+     },
+     {
+      "id": "24",
+      "nombre": "24 cm · 12 porciones",
+      "precio": 138000
+     }
+    ]
+   },
+   {
+    "id": "torta-humeda",
+    "categoria": "tortas",
+    "nombre": "Húmeda de chocolate",
+    "precio": null,
+    "descripcion": "Con crema y frutos rojos.",
+    "foto": "img/t045.webp",
+    "variantes": [
+     {
+      "id": "20",
+      "nombre": "20 cm · 8 porciones",
+      "precio": 88000
+     },
+     {
+      "id": "24",
+      "nombre": "24 cm · 12 porciones",
+      "precio": 126000
+     }
+    ]
+   },
+   {
+    "id": "torta-carrot",
+    "categoria": "tortas",
+    "nombre": "Carrot cake",
+    "precio": null,
+    "descripcion": "Con frosting de queso crema.",
+    "variantes": [
+     {
+      "id": "20",
+      "nombre": "20 cm · 8 porciones",
+      "precio": 88000
+     },
+     {
+      "id": "24",
+      "nombre": "24 cm · 12 porciones",
+      "precio": 126000
+     }
+    ]
+   },
+   {
+    "id": "torta-cheesecake-frutos",
+    "categoria": "tortas",
+    "nombre": "Cheesecake de frutos rojos",
+    "precio": null,
+    "descripcion": "La clásica, entera.",
+    "foto": "img/t116.webp",
+    "variantes": [
+     {
+      "id": "20",
+      "nombre": "20 cm · 8 porciones",
+      "precio": 88000
+     },
+     {
+      "id": "24",
+      "nombre": "24 cm · 12 porciones",
+      "precio": 126000
+     }
+    ]
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tu MUCHO",
+  "verPedido": "Ver tu MUCHO",
+  "agregar": "Sumar",
+  "carritoVacio": "Todavía no sumaste nada.",
+  "carritoVacioSub": "Arrancá por un café: aparece acá.",
+  "pedidoPagadoSub": "Pedido {codigo} pagado. Ya lo estamos preparando."
+ }
+}
